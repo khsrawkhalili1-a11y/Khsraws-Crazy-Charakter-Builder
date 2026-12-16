@@ -1,4 +1,4 @@
-const CACHE = 'kccb-1.0.137';
+const CACHE = 'kccb-1.0.137-footerfix';
 const BASE = self.registration.scope;
 const ASSETS = ['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install', e => {e.waitUntil((async()=>{const c=await caches.open(CACHE); await c.addAll(ASSETS.map(p=>new Request(new URL(p,BASE),{cache:'reload'}))); await self.skipWaiting();})());});
